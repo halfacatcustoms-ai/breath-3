@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>breath — Launching Summer 2026</title>
+
+<style>
+:root{
+  --cream:#eee6d3;
+  --green:#23382a;
+  --deep:#111711;
+  --sage:#8ca276;
+  --gold:#c8ad63;
+  --track:#6f1f1f;
+  --track-line:#e8d7ba;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:"Helvetica Neue",Arial,sans-serif;
+  background:var(--cream);
+  color:var(--deep);
+  overflow-x:hidden;
+}
+
+.hero{
+  min-height:100vh;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:
+    radial-gradient(circle at 50% 100%,rgba(215,195,157,.45),transparent 28%),
+    linear-gradient(140deg,#17231b,#2b3d2e 58%,#e6dcc4);
+}
+
+.brand{
+  position:relative;
+  z-index:20;
+  text-align:center;
+}
+
+.brand h1{
+  font-family:Georgia,serif;
+  font-size:clamp(5.5rem,17vw,17rem);
+  font-weight:400;
+  letter-spacing:-.08em;
+  color:var(--cream);
+  text-shadow:0 25px 45px rgba(0,0,0,.25);
+}
+
+.launch{
+  margin-top:1rem;
+  color:#d7c39d;
+  font-size:.75rem;
+  letter-spacing:.35em;
+  text-transform:uppercase;
+}
+
+/* TENNIS COURT */
+
+.tennis-scene{
+  position:absolute;
+  top:6%;
+  left:4%;
+  width:420px;
+  height:250px;
+  transform:perspective(700px) rotateX(58deg) rotateZ(-18deg);
+  transform-origin:center;
+  z-index:5;
+}
+
+.tennis-court{
+  width:100%;
+  height:100%;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 2px,transparent 2px 22px),
+    linear-gradient(135deg,#587d44,#355f34);
+  border:3px solid rgba(238,230,211,.8);
+  border-radius:16px;
+  position:relative;
+  box-shadow:0 35px 60px rgba(0,0,0,.22);
+}
+
+.tennis-court:before,
+.tennis-court:after{
+  content:"";
+  position:absolute;
+  background:rgba(238,230,211,.8);
+}
+
+.tennis-court:before{
+  width:2px;
+  height:100%;
+  left:50%;
+  top:0;
+}
+
+.tennis-court:after{
+  height:2px;
+  width:82%;
+  left:9%;
+  top:50%;
+}
+
+.net{
+  position:absolute;
+  left:49%;
+  top:0;
+  width:4px;
+  height:100%;
+  background:rgba(30,35,25,.6);
+}
+
+.player{
+  position:absolute;
+  width:18px;
+  height:18px;
+  background:#f3dfb6;
+  border-radius:50%;
+  z-index:4;
+  animation:tennisMove 2.8s ease-in-out infinite;
+}
+
+.player:after{
+  content:"";
+  position:absolute;
+  width:22px;
+  height:5px;
+  background:#20251c;
+  top:16px;
+  left:-2px;
+  border-radius:10px;
+}
+
+.p1{left:25%;top:34%}
+.p2{right:25%;bottom:34%;animation-delay:1.4s}
+
+@keyframes tennisMove{
+  0%,100%{transform:translate(0,0)}
+  50%{transform:translate(18px,-12px)}
+}
+
+.tennis-ball{
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:#dce975;
+  border-radius:50%;
+  left:28%;
+  top:38%;
+  animation:ballRally 2.8s linear infinite;
+  z-index:5;
+}
+
+@keyframes ballRally{
+  0%{left:28%;top:38%;transform:scale(1)}
+  24%{left:50%;top:58%;transform:scale(.65)}
+  50%{left:72%;top:64%;transform:scale(1)}
+  74%{left:50%;top:42%;transform:scale(.65)}
+  100%{left:28%;top:38%;transform:scale(1)}
+}
+
+/* RUNNING TRACK */
+
+.track-scene{
+  position:absolute;
+  right:-80px;
+  top:2%;
+  width:520px;
+  height:170px;
+  background:var(--track);
+  border-radius:90px;
+  transform:rotate(-22deg);
+  overflow:hidden;
+  box-shadow:0 30px 55px rgba(0,0,0,.25);
+  z-index:4;
+}
+
+.lane{
+  position:absolute;
+  left:0;
+  width:100%;
+  height:2px;
+  background:rgba(238,215,186,.65);
+}
+
+.lane:nth-child(1){top:25%}
+.lane:nth-child(2){top:45%}
+.lane:nth-child(3){top:65%}
+.lane:nth-child(4){top:85%}
+
+.runner{
+  position:absolute;
+  width:15px;
+  height:15px;
+  background:#f2d8aa;
+  border-radius:50%;
+  left:-40px;
+  animation:runTrack 5s linear infinite;
+}
+
+.runner:after{
+  content:"";
+  position:absolute;
+  width:24px;
+  height:5px;
+  background:#f6efe0;
+  top:14px;
+  left:-4px;
+  border-radius:20px;
+  animation:legs .35s ease-in-out infinite alternate;
+}
+
+.r1{top:18%;animation-delay:0s}
+.r2{top:38%;animation-delay:1.4s}
+.r3{top:58%;animation-delay:2.7s}
+.r4{top:78%;animation-delay:3.8s}
+
+@keyframes runTrack{
+  from{left:-50px}
+  to{left:110%}
+}
+
+@keyframes legs{
+  from{transform:rotate(-15deg)}
+  to{transform:rotate(15deg)}
+}
+
+/* GOLF */
+
+.golf-scene{
+  position:absolute;
+  bottom:5%;
+  left:5%;
+  width:430px;
+  height:230px;
+  z-index:6;
+}
+
+.green{
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:330px;
+  height:140px;
+  background:radial-gradient(circle at 60% 45%,#9bb978,#587a47);
+  border-radius:55% 45% 50% 40%;
+  box-shadow:0 30px 50px rgba(0,0,0,.2);
+}
+
+.hole{
+  position:absolute;
+  right:88px;
+  top:67px;
+  width:14px;
+  height:8px;
+  background:#182014;
+  border-radius:50%;
+}
+
+.flag{
+  position:absolute;
+  right:94px;
+  top:20px;
+  width:2px;
+  height:55px;
+  background:#eee6d3;
+}
+
+.flag:after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:2px;
+  width:28px;
+  height:17px;
+  background:#c8ad63;
+  clip-path:polygon(0 0,100% 50%,0 100%);
+}
+
+.golf-cart{
+  position:absolute;
+  bottom:72px;
+  left:-120px;
+  width:90px;
+  height:45px;
+  animation:cartJourney 10s ease-in-out infinite;
+}
+
+.cart-body{
+  position:absolute;
+  bottom:10px;
+  width:86px;
+  height:28px;
+  background:#efe1bd;
+  border-radius:18px 18px 8px 8px;
+}
+
+.cart-roof{
+  position:absolute;
+  top:0;
+  left:14px;
+  width:60px;
+  height:6px;
+  background:#263927;
+  border-radius:8px;
+}
+
+.cart-body:before,
+.cart-body:after{
+  content:"";
+  position:absolute;
+  bottom:-7px;
+  width:17px;
+  height:17px;
+  background:#121812;
+  border-radius:50%;
+}
+
+.cart-body:before{left:12px}
+.cart-body:after{right:12px}
+
+.wind{
+  position:absolute;
+  left:-40px;
+  top:20px;
+  width:34px;
+  height:2px;
+  background:rgba(238,230,211,.55);
+  box-shadow:-18px 10px 0 rgba(238,230,211,.35);
+  animation:wind .8s linear infinite;
+}
+
+@keyframes wind{
+  from{opacity:0;transform:translateX(8px)}
+  to{opacity:1;transform:translateX(-8px)}
+}
+
+@keyframes cartJourney{
+  0%{left:-130px}
+  22%{left:70px}
+  62%{left:70px}
+  100%{left:460px}
+}
+
+.golfer{
+  position:absolute;
+  left:145px;
+  bottom:85px;
+  opacity:0;
+  animation:golferAction 10s ease-in-out infinite;
+}
+
+.golfer .head{
+  width:15px;
+  height:15px;
+  background:#f1d7aa;
+  border-radius:50%;
+}
+
+.golfer .body{
+  width:12px;
+  height:35px;
+  background:#263927;
+  margin:2px auto;
+  border-radius:8px;
+}
+
+.club{
+  position:absolute;
+  width:3px;
+  height:55px;
+  background:#eee6d3;
+  left:25px;
+  top:26px;
+  transform-origin:top;
+  animation:putt 10s ease-in-out infinite;
+}
+
+.golf-ball{
+  position:absolute;
+  left:180px;
+  bottom:72px;
+  width:8px;
+  height:8px;
+  background:#fff;
+  border-radius:50%;
+  animation:golfBall 10s ease-in-out infinite;
+}
+
+@keyframes golferAction{
+  0%,23%,64%,100%{opacity:0;transform:translateX(-20px)}
+  30%,56%{opacity:1;transform:translateX(0)}
+}
+
+@keyframes putt{
+  0%,36%{transform:rotate(25deg)}
+  45%{transform:rotate(-28deg)}
+  55%,100%{transform:rotate(25deg)}
+}
+
+@keyframes golfBall{
+  0%,42%{left:180px;bottom:72px}
+  58%,100%{left:228px;bottom:71px}
+}
+
+/* LEAVES */
+
+.leaf{
+  position:absolute;
+  width:7px;
+  height:12px;
+  background:#a8bc82;
+  border-radius:80% 0 80% 0;
+  opacity:0;
+  animation:leafFall 4s ease infinite;
+}
+
+.leaf:nth-child(1){left:44%;top:22%;animation-delay:.5s}
+.leaf:nth-child(2){left:56%;top:31%;animation-delay:1.4s}
+.leaf:nth-child(3){left:62%;top:24%;animation-delay:2.2s}
+.leaf:nth-child(4){left:49%;top:40%;animation-delay:3s}
+
+@keyframes leafFall{
+  0%{opacity:0;transform:translateY(0) rotate(0)}
+  20%{opacity:1}
+  100%{opacity:0;transform:translateY(230px) translateX(-55px) rotate(190deg)}
+}
+
+/* CONTENT SECTIONS */
+
+section{
+  padding:8rem 8vw;
+}
+
+.intro{
+  background:var(--cream);
+  text-align:center;
+}
+
+h2{
+  font-family:Georgia,serif;
+  font-size:clamp(2.5rem,6vw,6rem);
+  font-weight:400;
+  color:var(--green);
+  letter-spacing:-.05em;
+  margin-bottom:2rem;
+}
+
+.intro p{
+  max-width:720px;
+  margin:auto;
+  font-size:1.15rem;
+  line-height:1.8;
+  color:#394236;
+}
+
+@media(max-width:900px){
+  .tennis-scene{width:300px;height:180px;top:8%;left:-6%}
+  .track-scene{width:390px;height:130px;right:-120px}
+  .golf-scene{transform:scale(.75);left:-30px;bottom:0}
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+
+  <div class="tennis-scene">
+    <div class="tennis-court">
+      <div class="net"></div>
+      <div class="player p1"></div>
+      <div class="player p2"></div>
+      <div class="tennis-ball"></div>
+    </div>
+  </div>
+
+  <div class="track-scene">
+    <div class="lane"></div>
+    <div class="lane"></div>
+    <div class="lane"></div>
+    <div class="lane"></div>
+    <div class="runner r1"></div>
+    <div class="runner r2"></div>
+    <div class="runner r3"></div>
+    <div class="runner r4"></div>
+  </div>
+
+  <div class="golf-scene">
+    <div class="green">
+      <div class="flag"></div>
+      <div class="hole"></div>
+      <div class="golf-ball"></div>
+    </div>
+
+    <div class="golf-cart">
+      <div class="wind"></div>
+      <div class="cart-roof"></div>
+      <div class="cart-body"></div>
+    </div>
+
+    <div class="golfer">
+      <div class="head"></div>
+      <div class="body"></div>
+      <div class="club"></div>
+    </div>
+  </div>
+
+  <div class="brand">
+    <h1>breath</h1>
+    <p class="launch">Launching Summer 2026</p>
+  </div>
+</header>
+
+<section class="intro">
+  <h2>Movement, refined.</h2>
+  <p>
+    Breath is a sustainable activewear company built around cleaner materials,
+    subtle design and a quieter kind of performance.
+  </p>
+</section>
+
+</body>
+</html>
